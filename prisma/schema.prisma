@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  READY
+  COMPLETED
+  CANCELLED
+}
+
+model Category {
+  id           String    @id @default(cuid())
+  name         String
+  slug         String    @unique
+  image        String
+  displayOrder Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  products     Product[]
+
+  @@index([displayOrder])
+}
+
+model Product {
+  id             String           @id @default(cuid())
+  name           String
+  slug           String           @unique
+  description    String
+  image          String
+  basePrice      Int              // Stored in integer paise (e.g. ₹60 = 6000)
+  requiresVariant Boolean         @default(false)
+  categoryId     String
+  category       Category         @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  available      Boolean          @default(true)
+  displayOrder   Int              @default(0)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  variants       ProductVariant[]
+  options        ProductOption[]
+  orderItems     OrderItem[]
+
+  @@index([categoryId, displayOrder])
+  @@index([available])
+}
+
+model ProductVariant {
+  id          String   @id @default(cuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variantName String
+  price       Int      // Stored in integer paise
+  available   Boolean  @default(true)
+  displayOrder Int     @default(0)
+
+  @@unique([productId, variantName])
+  @@index([productId])
+}
+
+model ProductOption {
+  id                String   @id @default(cuid())
+  productId         String
+  product           Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name              String
+  additionalPrice   Int      // Stored in integer paise
+  applicableVariant String?  // Null means all variants; otherwise exact variantName match
+  available         Boolean  @default(true)
+
+  @@unique([productId, name])
+  @@index([productId])
+}
+
+model Order {
+  id             String      @id @default(cuid())
+  orderNumber    String      @unique
+  receiptToken   String      @unique
+  customerName   String
+  phone          String
+  address        String
+  instructions   String?
+  totalAmount    Int         // Stored in integer paise
+  status         OrderStatus @default(PENDING)
+  idempotencyKey String?     @unique
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  items          OrderItem[]
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id              String   @id @default(cuid())
+  orderId         String
+  order           Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId       String?
+  product         Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName     String
+  quantity        Int
+  selectedVariant String?
+  unitPrice       Int      // Stored in integer paise
+  extraOptions    Json     // Snapshot of selected option objects
+  totalPrice      Int      // Stored in integer paise (unitPrice * quantity)
+
+  @@index([orderId])
+  @@index([productId])
+}
