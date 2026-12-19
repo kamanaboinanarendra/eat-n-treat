@@ -123,7 +123,7 @@ export function HorizontalDeck({
       onWheel={handleWheel}
       data-testid="horizontal-deck"
       data-active-section={activeSection}
-      className="relative flex h-[calc(100dvh-98px)] w-full flex-col overflow-hidden bg-[#050505] sm:h-[calc(100dvh-106px)] lg:h-[calc(100dvh-4rem)]"
+      className="fixed inset-x-0 bottom-0 top-[110px] z-10 flex w-full flex-col overflow-hidden bg-[#050505] sm:top-[118px] lg:static lg:h-[calc(100dvh-4rem)]"
     >
       {/* Persistent Lightened "EAT N TREAT" Background Watermark Visible Across ALL Slides */}
       <div
@@ -174,7 +174,7 @@ export function HorizontalDeck({
               id={slide.id}
               data-testid={`slide-panel-${slide.id}`}
               aria-hidden={slide.id !== activeSection}
-              className="h-full w-full shrink-0 overflow-y-auto overflow-x-hidden"
+              className="h-full w-full shrink-0 overflow-y-auto overflow-x-hidden overscroll-y-contain"
             >
               {slide.content}
             </div>
@@ -207,9 +207,9 @@ export function HorizontalDeck({
         )}
       </div>
 
-      {/* Persistent Compact Bottom Bar: Slide Pills */}
-      <div className="relative z-20 flex shrink-0 items-center justify-center gap-2 border-t border-white/10 bg-[#080808]/95 px-4 py-1.5 backdrop-blur-md sm:px-6">
-        <div className="flex items-center gap-1.5">
+      {/* Persistent Bottom Bar: Slide Pills */}
+      <div className="relative z-20 flex shrink-0 items-center justify-center gap-2 border-t border-white/10 bg-[#080808]/95 px-3 py-2 backdrop-blur-md sm:px-6 lg:py-1.5">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           {SECTION_ORDER.map((id) => {
             const active = id === activeSection;
             return (
@@ -218,9 +218,9 @@ export function HorizontalDeck({
                 type="button"
                 onClick={() => setActiveSection?.(id)}
                 data-testid={`deck-dot-${id}`}
-                className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold transition-all ${
+                className={`rounded-full px-3.5 py-1 text-xs font-extrabold transition-all lg:px-2.5 lg:py-0.5 lg:text-[11px] lg:font-bold ${
                   active
-                    ? "bg-[#FFD400] text-[#050505]"
+                    ? "bg-[#FFD400] text-[#050505] shadow-[0_0_12px_rgba(255,212,0,0.4)]"
                     : "text-[#BDBDBD] hover:text-white"
                 }`}
               >

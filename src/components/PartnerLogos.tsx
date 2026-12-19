@@ -121,7 +121,7 @@ export function PartnerOrderLinks({
   size?: "xs" | "md";
 }) {
   const waUrl = getShopWhatsAppOrderUrl();
-  const btnHeight = size === "xs" ? "h-7 px-1.5" : "h-9 px-2.5";
+  const btnHeight = size === "xs" ? "h-6.5 px-1" : "h-9 px-2.5";
   const iconSize = size === "xs" ? "h-3.5 w-3.5" : "h-4.5 w-4.5";
 
   return (

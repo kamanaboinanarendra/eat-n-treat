@@ -63,6 +63,63 @@ test.describe("Eat N Treat End-to-End Platform Verification", () => {
       "https://www.instagram.com/eat_n_treat_guntur?dmpr=cnByaHE0dW11Y2Y="
     );
 
+    // Verify top nav pills and bottom bar remain fixed in place even when scrolling vertically
+    const isWideViewport =
+      testInfo.project.name === "desktop" || testInfo.project.name === "laptop";
+    const navBarTestId = isWideViewport ? "navbar-links" : "mobile-navbar-links";
+    const navPillHome = page.getByTestId(
+      isWideViewport ? "nav-option-home" : "mobile-nav-option-home"
+    );
+    await expect(navPillHome).toBeVisible();
+
+    const beforeScroll = await page.evaluate(
+      ({ barId, pillId }) => {
+        const bar = document.querySelector(`[data-testid="${barId}"]`);
+        const pill = document.querySelector(`[data-testid="${pillId}"]`);
+        const bottomHome = document.querySelector('[data-testid="deck-dot-home"]');
+        const header = document.querySelector("header");
+        const panel = document.querySelector('[data-testid="slide-panel-home"]');
+        if (panel) panel.scrollTop = 450;
+        return {
+          headerTop: header?.getBoundingClientRect().top ?? -1,
+          barTop: bar?.getBoundingClientRect().top ?? -1,
+          bottomTop: bottomHome?.getBoundingClientRect().top ?? -1,
+          pillFontSize: pill ? parseFloat(getComputedStyle(pill).fontSize) : 0,
+          pillHeight: pill?.getBoundingClientRect().height ?? 0,
+        };
+      },
+      {
+        barId: navBarTestId,
+        pillId: isWideViewport ? "nav-option-home" : "mobile-nav-option-home",
+      }
+    );
+
+    await page.mouse.wheel(0, 300);
+
+    const afterScroll = await page.evaluate(
+      ({ barId }) => {
+        const bar = document.querySelector(`[data-testid="${barId}"]`);
+        const bottomHome = document.querySelector('[data-testid="deck-dot-home"]');
+        const header = document.querySelector("header");
+        const panel = document.querySelector('[data-testid="slide-panel-home"]');
+        if (panel) panel.scrollTop = 0;
+        return {
+          windowScrollY: window.scrollY,
+          headerTop: header?.getBoundingClientRect().top ?? -1,
+          barTop: bar?.getBoundingClientRect().top ?? -1,
+          bottomTop: bottomHome?.getBoundingClientRect().top ?? -1,
+        };
+      },
+      { barId: navBarTestId }
+    );
+
+    expect(afterScroll.windowScrollY).toBe(0);
+    expect(Math.abs(afterScroll.headerTop - beforeScroll.headerTop)).toBeLessThanOrEqual(1);
+    expect(Math.abs(afterScroll.barTop - beforeScroll.barTop)).toBeLessThanOrEqual(1);
+    expect(Math.abs(afterScroll.bottomTop - beforeScroll.bottomTop)).toBeLessThanOrEqual(1);
+    expect(beforeScroll.pillFontSize).toBeGreaterThanOrEqual(12);
+    expect(beforeScroll.pillHeight).toBeGreaterThanOrEqual(26);
+
     // 2. Verify right-side list initially shows all 5 Burgers (no box/cart/quantity)
     const rightList = page.getByTestId("right-category-options-list");
     await expect(rightList.getByTestId("right-item-veg-burger")).toBeVisible();

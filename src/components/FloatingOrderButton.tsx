@@ -14,7 +14,7 @@ export function FloatingOrderButton() {
   }
 
   return (
-    <div className="fixed bottom-12 right-3 z-40 sm:bottom-14 sm:right-7">
+    <div className="fixed bottom-14 right-3 z-40 sm:bottom-14 sm:right-7">
       <div className="relative">
         {/* Soft pulsing glow halo highlighting the whole site */}
         <span
