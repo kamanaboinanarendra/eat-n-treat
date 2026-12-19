@@ -115,7 +115,7 @@ export function DeveloperContactFooterBlock() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl border border-[#FFD400]/40 bg-[#111111] p-6 text-left shadow-2xl"
+            className="max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#FFD400]/40 bg-[#111111] p-4 text-left shadow-2xl sm:p-6"
           >
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
               <div>

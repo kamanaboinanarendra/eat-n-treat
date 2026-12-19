@@ -82,7 +82,7 @@ export function ProductInfoPanel({
                 type="button"
                 data-testid={`right-item-${item.slug}`}
                 onClick={() => onSelectProduct(item)}
-                className={`group flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD400] ${
+                className={`group flex w-full flex-wrap items-center justify-between gap-x-2.5 gap-y-1.5 rounded-xl px-2.5 py-2 text-left transition-all sm:flex-nowrap sm:gap-3 sm:px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD400] ${
                   isActive
                     ? "bg-gradient-to-r from-[#FFD400]/20 via-[#FFD400]/10 to-transparent ring-1 ring-[#FFD400]/65 shadow-[0_0_24px_rgba(255,212,0,0.16)]"
                     : item.available
@@ -90,9 +90,9 @@ export function ProductInfoPanel({
                       : "opacity-45"
                 }`}
               >
-                <div className="flex min-w-0 items-center gap-3">
+                <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
                   <div
-                    className={`relative h-10 w-10 shrink-0 overflow-hidden rounded-full border transition-all ${
+                    className={`relative h-9 w-9 shrink-0 overflow-hidden rounded-full border transition-all sm:h-10 sm:w-10 ${
                       isActive
                         ? "border-[#FFD400] ring-2 ring-[#FFD400]/35 shadow-[0_0_14px_rgba(255,212,0,0.45)]"
                         : "border-white/20 group-hover:border-[#FFD400]/70"
@@ -107,10 +107,10 @@ export function ProductInfoPanel({
                     />
                   </div>
 
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 sm:gap-2">
                       <span
-                        className={`truncate text-sm font-bold transition-colors ${
+                        className={`truncate text-xs font-bold transition-colors sm:text-sm ${
                           isActive
                             ? "text-[#FFD400]"
                             : "text-white group-hover:text-[#FFD400]"
@@ -119,11 +119,11 @@ export function ProductInfoPanel({
                         {item.name}
                       </span>
                       {item.available ? (
-                        <span className="hidden rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-300 sm:inline-block">
+                        <span className="inline-block shrink-0 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-300">
                           Available
                         </span>
                       ) : (
-                        <span className="rounded-full bg-red-500/20 px-1.5 py-0.5 text-[9px] font-bold uppercase text-red-300">
+                        <span className="inline-block shrink-0 rounded-full bg-red-500/20 px-1.5 py-0.5 text-[9px] font-bold uppercase text-red-300">
                           Sold Out
                         </span>
                       )}
@@ -134,11 +134,11 @@ export function ProductInfoPanel({
                 {/* Accurate Price(s) */}
                 <div className="shrink-0 text-right font-mono">
                   {hasVariants ? (
-                    <div className="flex items-center gap-1.5 text-xs font-extrabold">
+                    <div className="flex items-center gap-1 text-[11px] font-extrabold sm:gap-1.5 sm:text-xs">
                       {item.variants.map((v) => (
                         <span
                           key={v.id}
-                          className={`rounded-md px-2 py-0.5 ${
+                          className={`rounded-md px-1.5 py-0.5 sm:px-2 ${
                             isActive
                               ? "bg-[#FFD400] text-[#050505]"
                               : "bg-[#FFD400]/15 text-[#FFD400]"

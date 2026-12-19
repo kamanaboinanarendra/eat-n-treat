@@ -15,14 +15,14 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="flex min-h-full items-center bg-transparent py-8 sm:py-12"
+      className="flex min-h-full items-center bg-transparent pb-16 pt-6 sm:py-12"
     >
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-3.5 sm:px-6 lg:px-8">
         <div>
           <span className="inline-flex items-center rounded-md border border-[#FFD400]/30 bg-[#FFD400]/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-[#FFD400]">
             Contact Us
           </span>
-          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
             Visit or Reach{" "}
             <span className="text-[#FFD400]">{siteConfig.brandName}</span>
           </h2>
@@ -36,16 +36,16 @@ export function ContactSection() {
         {/* Exact 4 Contact Cards in 3D */}
         <div
           data-testid="contact-options-grid"
-          className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4"
+          className="mt-5 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"
         >
           {/* 1. Google Maps Location */}
           <Tilt3DCard intensity={10}>
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#111111]/95 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#111111]/95 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.65)] sm:p-6">
               <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFD400]/15 text-[#FFD400] ring-1 ring-[#FFD400]/30">
-                  <MapPin className="h-6 w-6" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFD400]/15 text-[#FFD400] ring-1 ring-[#FFD400]/30 sm:h-12 sm:w-12">
+                  <MapPin className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
-                <h3 className="mt-4 font-display text-lg font-bold text-white">
+                <h3 className="mt-3 font-display text-base font-bold text-white sm:mt-4 sm:text-lg">
                   Google Maps
                 </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#BDBDBD]">
@@ -58,7 +58,7 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="contact-google-maps"
-                className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#FFD400] px-4 text-xs font-extrabold text-[#050505] shadow-[0_0_20px_rgba(255,212,0,0.28)] transition-all hover:bg-[#FFC000]"
+                className="mt-4 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#FFD400] px-4 text-xs font-extrabold text-[#050505] shadow-[0_0_20px_rgba(255,212,0,0.28)] transition-all hover:bg-[#FFC000] sm:mt-6"
               >
                 <MapPin className="h-4 w-4" />
                 <span>Open Shop in Maps</span>
@@ -69,12 +69,12 @@ export function ContactSection() {
 
           {/* 2. Direct Phone Call */}
           <Tilt3DCard intensity={10}>
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#111111]/95 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#111111]/95 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.65)] sm:p-6">
               <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFD400]/15 text-[#FFD400] ring-1 ring-[#FFD400]/30">
-                  <Phone className="h-6 w-6" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFD400]/15 text-[#FFD400] ring-1 ring-[#FFD400]/30 sm:h-12 sm:w-12">
+                  <Phone className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
-                <h3 className="mt-4 font-display text-lg font-bold text-white">
+                <h3 className="mt-3 font-display text-base font-bold text-white sm:mt-4 sm:text-lg">
                   Phone Call
                 </h3>
                 <p className="mt-1.5 font-mono text-base font-bold text-white">
@@ -88,7 +88,7 @@ export function ContactSection() {
               <a
                 href={`tel:${siteConfig.contact.phoneNumber}`}
                 data-testid="contact-phone-link"
-                className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#FFD400] bg-[#FFD400]/10 px-4 text-xs font-extrabold text-[#FFD400] transition-all hover:bg-[#FFD400] hover:text-[#050505]"
+                className="mt-4 inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#FFD400] bg-[#FFD400]/10 px-4 text-xs font-extrabold text-[#FFD400] transition-all hover:bg-[#FFD400] hover:text-[#050505] sm:mt-6"
               >
                 <Phone className="h-4 w-4" />
                 <span>Call {siteConfig.contact.phoneDisplay}</span>
@@ -98,12 +98,12 @@ export function ContactSection() {
 
           {/* 3. Direct WhatsApp Chat */}
           <Tilt3DCard intensity={10}>
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#111111]/95 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#111111]/95 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.65)] sm:p-6">
               <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#25D366]/15 text-[#25D366] ring-1 ring-[#25D366]/30">
-                  <MessageCircle className="h-6 w-6" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#25D366]/15 text-[#25D366] ring-1 ring-[#25D366]/30 sm:h-12 sm:w-12">
+                  <MessageCircle className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
-                <h3 className="mt-4 font-display text-lg font-bold text-white">
+                <h3 className="mt-3 font-display text-base font-bold text-white sm:mt-4 sm:text-lg">
                   WhatsApp
                 </h3>
                 <p className="mt-1.5 font-mono text-base font-bold text-white">
@@ -119,7 +119,7 @@ export function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="contact-whatsapp-link"
-                className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-xs font-extrabold text-[#050505] shadow-[0_0_20px_rgba(37,211,102,0.28)] transition-all hover:bg-[#20bd5a]"
+                className="mt-4 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 text-xs font-extrabold text-[#050505] shadow-[0_0_20px_rgba(37,211,102,0.28)] transition-all hover:bg-[#20bd5a] sm:mt-6"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Open WhatsApp</span>
@@ -130,7 +130,7 @@ export function ContactSection() {
 
           {/* 4. Online Partners & Instagram */}
           <Tilt3DCard intensity={10}>
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#111111]/95 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#111111]/95 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.65)] sm:p-6">
               <div>
                 <h3 className="font-display text-lg font-bold text-white">
                   Order & Follow

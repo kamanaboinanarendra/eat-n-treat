@@ -113,20 +113,28 @@ export function getShopWhatsAppOrderUrl(): string {
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
-export function PartnerOrderLinks({ compact = false }: { compact?: boolean }) {
+export function PartnerOrderLinks({
+  compact = false,
+  size = "md",
+}: {
+  compact?: boolean;
+  size?: "xs" | "md";
+}) {
   const waUrl = getShopWhatsAppOrderUrl();
+  const btnHeight = size === "xs" ? "h-7 px-1.5" : "h-9 px-2.5";
+  const iconSize = size === "xs" ? "h-3.5 w-3.5" : "h-4.5 w-4.5";
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className={`flex items-center ${size === "xs" ? "gap-1" : "gap-1.5"}`}>
       <a
         href={siteConfig.deliveryPlatforms.zomatoUrl}
         target="_blank"
         rel="noopener noreferrer"
         data-testid="partner-link-zomato"
         aria-label="Order Eat N Treat on Zomato"
-        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E23744]/70 bg-[#E23744] px-2.5 text-xs font-extrabold tracking-wide text-white shadow-[0_0_18px_rgba(226,55,68,0.35)] transition-all hover:scale-[1.03] hover:bg-[#cb2b37] hover:shadow-[0_0_24px_rgba(226,55,68,0.55)]"
+        className={`inline-flex ${btnHeight} items-center gap-1.5 rounded-lg border border-[#E23744]/70 bg-[#E23744] text-xs font-extrabold tracking-wide text-white shadow-[0_0_18px_rgba(226,55,68,0.35)] transition-all hover:scale-[1.03] hover:bg-[#cb2b37] hover:shadow-[0_0_24px_rgba(226,55,68,0.55)]`}
       >
-        <ZomatoLogoIcon className="h-4.5 w-4.5 shrink-0 rounded-sm ring-1 ring-white/40" />
+        <ZomatoLogoIcon className={`${iconSize} shrink-0 rounded-sm ring-1 ring-white/40`} />
         {!compact && <span>Zomato</span>}
       </a>
 
@@ -136,9 +144,9 @@ export function PartnerOrderLinks({ compact = false }: { compact?: boolean }) {
         rel="noopener noreferrer"
         data-testid="partner-link-swiggy"
         aria-label="Order Eat N Treat on Swiggy"
-        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#FC8019]/70 bg-[#FC8019] px-2.5 text-xs font-extrabold tracking-wide text-white shadow-[0_0_18px_rgba(252,128,25,0.35)] transition-all hover:scale-[1.03] hover:bg-[#e8700e] hover:shadow-[0_0_24px_rgba(252,128,25,0.55)]"
+        className={`inline-flex ${btnHeight} items-center gap-1.5 rounded-lg border border-[#FC8019]/70 bg-[#FC8019] text-xs font-extrabold tracking-wide text-white shadow-[0_0_18px_rgba(252,128,25,0.35)] transition-all hover:scale-[1.03] hover:bg-[#e8700e] hover:shadow-[0_0_24px_rgba(252,128,25,0.55)]`}
       >
-        <SwiggyLogoIcon className="h-4.5 w-4.5 shrink-0 rounded-sm ring-1 ring-white/40" />
+        <SwiggyLogoIcon className={`${iconSize} shrink-0 rounded-sm ring-1 ring-white/40`} />
         {!compact && <span>Swiggy</span>}
       </a>
 
@@ -148,9 +156,9 @@ export function PartnerOrderLinks({ compact = false }: { compact?: boolean }) {
         rel="noopener noreferrer"
         data-testid="partner-link-whatsapp"
         aria-label="Order Eat N Treat on WhatsApp"
-        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#25D366]/70 bg-[#25D366] px-2.5 text-xs font-extrabold tracking-wide text-[#050505] shadow-[0_0_18px_rgba(37,211,102,0.35)] transition-all hover:scale-[1.03] hover:bg-[#20bd5a] hover:shadow-[0_0_24px_rgba(37,211,102,0.55)]"
+        className={`inline-flex ${btnHeight} items-center gap-1.5 rounded-lg border border-[#25D366]/70 bg-[#25D366] text-xs font-extrabold tracking-wide text-[#050505] shadow-[0_0_18px_rgba(37,211,102,0.35)] transition-all hover:scale-[1.03] hover:bg-[#20bd5a] hover:shadow-[0_0_24px_rgba(37,211,102,0.55)]`}
       >
-        <WhatsAppLogoIcon className="h-4.5 w-4.5 shrink-0 rounded-sm ring-1 ring-black/15" />
+        <WhatsAppLogoIcon className={`${iconSize} shrink-0 rounded-sm ring-1 ring-black/15`} />
         {!compact && <span>WhatsApp</span>}
       </a>
 
@@ -161,9 +169,9 @@ export function PartnerOrderLinks({ compact = false }: { compact?: boolean }) {
           rel="noopener noreferrer"
           data-testid="partner-link-instagram"
           aria-label="Follow Eat N Treat on Instagram"
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#DD2A7B]/60 bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] px-2.5 text-xs font-extrabold tracking-wide text-white shadow-[0_0_18px_rgba(221,42,123,0.35)] transition-all hover:scale-[1.03] hover:shadow-[0_0_24px_rgba(221,42,123,0.55)]"
+          className={`inline-flex ${btnHeight} items-center gap-1.5 rounded-lg border border-[#DD2A7B]/60 bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-xs font-extrabold tracking-wide text-white shadow-[0_0_18px_rgba(221,42,123,0.35)] transition-all hover:scale-[1.03] hover:shadow-[0_0_24px_rgba(221,42,123,0.55)]`}
         >
-          <InstagramLogoIcon className="h-4.5 w-4.5 shrink-0 rounded-sm ring-1 ring-white/40" />
+          <InstagramLogoIcon className={`${iconSize} shrink-0 rounded-sm ring-1 ring-white/40`} />
           {!compact && <span>Instagram</span>}
         </a>
       )}

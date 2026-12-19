@@ -49,14 +49,14 @@ export function OrderChoiceModal() {
             initial={{ opacity: 0, scale: 0.92, rotateX: -8, y: 14 }}
             animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 12 }}
-            className="relative z-10 w-full max-w-md rounded-3xl border border-[#FFD400]/45 bg-[#111111] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.9)] sm:p-7"
+            className="relative z-10 max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-3xl border border-[#FFD400]/45 bg-[#111111] p-4 shadow-[0_24px_70px_rgba(0,0,0,0.9)] sm:p-7"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-3.5 sm:pb-4">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD400]">
                   Eat N Treat • Order Now
                 </span>
-                <h2 className="mt-1 font-display text-2xl font-extrabold text-white">
+                <h2 className="mt-1 font-display text-xl font-extrabold text-white sm:text-2xl">
                   Swiggy, Zomato or WhatsApp
                 </h2>
               </div>

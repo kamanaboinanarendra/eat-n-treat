@@ -123,7 +123,7 @@ export function HorizontalDeck({
       onWheel={handleWheel}
       data-testid="horizontal-deck"
       data-active-section={activeSection}
-      className="relative flex h-[calc(100dvh-4rem)] w-full flex-col overflow-hidden bg-[#050505]"
+      className="relative flex h-[calc(100dvh-98px)] w-full flex-col overflow-hidden bg-[#050505] sm:h-[calc(100dvh-106px)] lg:h-[calc(100dvh-4rem)]"
     >
       {/* Persistent Lightened "EAT N TREAT" Background Watermark Visible Across ALL Slides */}
       <div
@@ -132,7 +132,7 @@ export function HorizontalDeck({
         className="pointer-events-none fixed inset-0 z-0 flex select-none items-center justify-center overflow-hidden"
       >
         <div
-          className="absolute h-[520px] w-[520px] rounded-full blur-[120px]"
+          className="absolute h-[280px] w-[280px] rounded-full blur-[90px] sm:h-[420px] sm:w-[420px] sm:blur-[110px] lg:h-[520px] lg:w-[520px] lg:blur-[120px]"
           style={{
             background:
               "radial-gradient(circle, rgba(255,212,0,0.12) 0%, rgba(255,255,255,0.06) 45%, rgba(5,5,5,0) 75%)",

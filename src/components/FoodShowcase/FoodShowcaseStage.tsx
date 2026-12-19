@@ -63,14 +63,14 @@ export function FoodShowcaseStage({
   return (
     <div
       data-testid="hero-3d-canvas-stage"
-      className="relative flex min-h-[310px] w-full flex-col items-center justify-center sm:min-h-[360px] lg:min-h-[400px]"
+      className="relative flex min-h-[285px] w-full flex-col items-center justify-center sm:min-h-[360px] lg:min-h-[400px]"
       style={{ perspective: "1200px" }}
     >
       {/* Special Animated Typography Top-Left */}
       <div
         aria-hidden="true"
         data-testid="animated-food-quote"
-        className="pointer-events-none absolute left-0 top-1 z-0 hidden max-w-[240px] select-none sm:block"
+        className="pointer-events-none relative z-20 mb-2 self-start max-w-[210px] select-none sm:absolute sm:left-0 sm:top-1 sm:z-0 sm:mb-0 sm:max-w-[240px]"
       >
         <AnimatePresence mode="wait">
           <motion.div
@@ -87,7 +87,7 @@ export function FoodShowcaseStage({
                 : { opacity: 0, y: -10, rotateX: 16 }
             }
             transition={{ duration: 0.45 }}
-            className="space-y-0.5 font-display text-xl font-black uppercase leading-[1.02] tracking-tight lg:text-2xl"
+            className="space-y-0.5 font-display text-sm font-black uppercase leading-[1.02] tracking-tight sm:text-xl lg:text-2xl"
           >
             {activeQuote.lines.map((line, i) => (
               <div
@@ -124,11 +124,11 @@ export function FoodShowcaseStage({
       {/* Subtle Architectural Halo Rings */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-[76%] w-[76%] max-h-[380px] max-w-[380px] rounded-full border border-[#FFD400]/18"
+        className="pointer-events-none absolute h-[76%] w-[76%] max-h-[260px] max-w-[260px] rounded-full border border-[#FFD400]/18 sm:max-h-[340px] sm:max-w-[340px] lg:max-h-[380px] lg:max-w-[380px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-[90%] w-[90%] max-h-[440px] max-w-[440px] rounded-full border border-white/[0.05]"
+        className="pointer-events-none absolute h-[90%] w-[90%] max-h-[310px] max-w-[310px] rounded-full border border-white/[0.05] sm:max-h-[400px] sm:max-w-[400px] lg:max-h-[440px] lg:max-w-[440px]"
       />
 
       {/* Category-specific WebGL Atmosphere Particles (Steam, Chocolate Lava, Mayo Swirl) */}
@@ -137,7 +137,7 @@ export function FoodShowcaseStage({
       )}
 
       {/* Real Studio Food Image — Performs ONE Smooth 3D Entrance Move and Stops */}
-      <div className="relative z-10 flex w-full max-w-[340px] flex-col items-center justify-center sm:max-w-[360px]">
+      <div className="relative z-10 flex w-full max-w-[235px] flex-col items-center justify-center sm:max-w-[320px] lg:max-w-[360px]">
         <AnimatePresence mode="wait">
           <motion.div
             key={product.id}

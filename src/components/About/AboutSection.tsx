@@ -30,13 +30,13 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="flex min-h-full items-center bg-transparent py-8 sm:py-12"
+      className="flex min-h-full items-center bg-transparent pb-16 pt-6 sm:py-12"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 px-3.5 sm:gap-8 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Left: 3D Storefront Showcase (Reference Image 1) */}
         <div className="lg:col-span-6">
           <Tilt3DCard intensity={9}>
-            <div className="group relative overflow-hidden rounded-3xl border border-[#FFD400]/35 bg-[#111111] p-2.5 shadow-[0_28px_70px_rgba(0,0,0,0.85)]">
+            <div className="group relative overflow-hidden rounded-3xl border border-[#FFD400]/35 bg-[#111111] p-2 shadow-[0_28px_70px_rgba(0,0,0,0.85)] sm:p-2.5">
               <div className="relative aspect-[5/4] w-full overflow-hidden rounded-2xl bg-[#050505]">
                 <Image
                   src="/images/shop/eat-n-treat-shop.webp"
@@ -51,16 +51,16 @@ export function AboutSection() {
                 />
 
                 {/* 3D Floating Storefront Tag */}
-                <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#FFD400]/30 bg-[#050505]/85 px-4 py-2.5 backdrop-blur-md">
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#FFD400]/30 bg-[#050505]/85 px-3 py-2 backdrop-blur-md sm:bottom-3 sm:left-3 sm:right-3 sm:px-4 sm:py-2.5">
                   <div>
-                    <div className="font-display text-sm font-extrabold text-white">
+                    <div className="font-display text-xs font-extrabold text-white sm:text-sm">
                       {siteConfig.brandName} • Guntur
                     </div>
-                    <div className="text-[11px] font-medium text-[#FFD400]">
+                    <div className="text-[10px] font-medium text-[#FFD400] sm:text-[11px]">
                       {siteConfig.tagline}
                     </div>
                   </div>
-                  <span className="rounded-full bg-[#FFD400] px-2.5 py-1 font-mono text-[10px] font-black uppercase text-[#050505]">
+                  <span className="rounded-full bg-[#FFD400] px-2 py-0.5 font-mono text-[9px] font-black uppercase text-[#050505] sm:px-2.5 sm:py-1 sm:text-[10px]">
                     100% Love & Taste
                   </span>
                 </div>
@@ -75,7 +75,7 @@ export function AboutSection() {
             About Our Shop
           </span>
 
-          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
             {siteConfig.brandName} —{" "}
             <span className="text-[#FFD400]">{siteConfig.tagline}</span>
           </h2>

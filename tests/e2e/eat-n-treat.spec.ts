@@ -18,34 +18,50 @@ test.describe("Eat N Treat End-to-End Platform Verification", () => {
     // Verify Cart is removed from top-right and Eat N Treat shop logo is present
     await expect(page.getByTestId("navbar-cart-button")).toHaveCount(0);
     await expect(page.getByTestId("navbar-shop-logo")).toBeVisible();
+    await expect(page.getByTestId("navbar-order-now")).toBeVisible();
+    await expect(page.getByTestId("animated-food-quote")).toBeVisible();
 
-    // Verify zero horizontal overflow on current viewport
-    const overflow = await page.evaluate(() => {
-      return document.documentElement.scrollWidth > window.innerWidth + 2;
+    // Verify zero horizontal overflow and floating Order Now button fits inside viewport on ALL viewports
+    const layoutMetrics = await page.evaluate(() => {
+      const floating = document.querySelector('[data-testid="floating-order-now"]');
+      const floatingRect = floating ? floating.getBoundingClientRect() : null;
+      return {
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 2,
+        innerWidth: window.innerWidth,
+        innerHeight: window.innerHeight,
+        floatingRight: floatingRect?.right ?? 0,
+        floatingBottom: floatingRect?.bottom ?? 0,
+      };
     });
-    expect(overflow).toBe(false);
+    expect(layoutMetrics.overflow).toBe(false);
+    expect(layoutMetrics.floatingRight).toBeLessThanOrEqual(layoutMetrics.innerWidth);
+    expect(layoutMetrics.floatingBottom).toBeLessThanOrEqual(layoutMetrics.innerHeight);
 
-    // Verify Zomato, Swiggy, WhatsApp & Instagram direct links on desktop/tablet right navbar
-    if (testInfo.project.name !== "mobile") {
-      await expect(
-        page.getByTestId("partner-link-zomato").first()
-      ).toHaveAttribute(
-        "href",
-        "https://www.zomato.com/guntur/eat-n-treat-2-amaravathi-road/order"
-      );
-      await expect(
-        page.getByTestId("partner-link-swiggy").first()
-      ).toHaveAttribute("href", /swiggy\.com\/city\/guntur\/eat-n-treat/);
-      await expect(
-        page.getByTestId("partner-link-whatsapp").first()
-      ).toHaveAttribute("href", /^https:\/\/wa\.me\/918121408208/);
-      await expect(
-        page.getByTestId("partner-link-instagram").first()
-      ).toHaveAttribute(
-        "href",
-        "https://www.instagram.com/eat_n_treat_guntur?dmpr=cnByaHE0dW11Y2Y="
-      );
-    }
+    // Verify Zomato, Swiggy, WhatsApp & Instagram direct links in visible header across desktop, laptop, tablet & mobile
+    const visiblePartnerHref = async (testId: string) => {
+      const links = page.getByTestId(testId);
+      const count = await links.count();
+      for (let i = 0; i < count; i++) {
+        const el = links.nth(i);
+        if (await el.isVisible()) {
+          return el.getAttribute("href");
+        }
+      }
+      return null;
+    };
+
+    expect(await visiblePartnerHref("partner-link-zomato")).toBe(
+      "https://www.zomato.com/guntur/eat-n-treat-2-amaravathi-road/order"
+    );
+    expect(await visiblePartnerHref("partner-link-swiggy")).toMatch(
+      /swiggy\.com\/city\/guntur\/eat-n-treat/
+    );
+    expect(await visiblePartnerHref("partner-link-whatsapp")).toMatch(
+      /^https:\/\/wa\.me\/918121408208/
+    );
+    expect(await visiblePartnerHref("partner-link-instagram")).toBe(
+      "https://www.instagram.com/eat_n_treat_guntur?dmpr=cnByaHE0dW11Y2Y="
+    );
 
     // 2. Verify right-side list initially shows all 5 Burgers (no box/cart/quantity)
     const rightList = page.getByTestId("right-category-options-list");
@@ -107,38 +123,54 @@ test.describe("Eat N Treat End-to-End Platform Verification", () => {
     await expect(page.getByTestId("menu-poster-card-1").first()).toBeVisible();
     await expect(page.getByTestId("menu-poster-card-2").first()).toBeVisible();
 
-    if (testInfo.project.name === "desktop") {
-      await page.getByTestId("nav-option-about").click();
-      await expect(page.getByTestId("horizontal-deck")).toHaveAttribute(
-        "data-active-section",
-        "about"
-      );
-      await expect(
-        page.getByAltText(/Eat N Treat fast food restaurant storefront/i)
-      ).toBeVisible();
+    const isWide =
+      testInfo.project.name === "desktop" || testInfo.project.name === "laptop";
 
-      await page.getByTestId("nav-option-contact").click();
-      await expect(page.getByTestId("horizontal-deck")).toHaveAttribute(
-        "data-active-section",
-        "contact"
-      );
-      await expect(page.getByTestId("contact-google-maps")).toHaveAttribute(
-        "href",
-        /google\.com\/maps.*Srinagar/
-      );
-      await expect(page.getByTestId("contact-phone-link")).toHaveAttribute(
-        "href",
-        "tel:+918121408208"
-      );
-      await expect(page.getByTestId("contact-whatsapp-link")).toHaveAttribute(
-        "href",
-        "https://wa.me/918121408208"
-      );
+    await (
+      isWide
+        ? page.getByTestId("nav-option-about")
+        : page.getByTestId("deck-dot-about")
+    ).click();
+    await expect(page.getByTestId("horizontal-deck")).toHaveAttribute(
+      "data-active-section",
+      "about"
+    );
+    await expect(
+      page.getByAltText(/Eat N Treat fast food restaurant storefront/i)
+    ).toBeVisible();
 
-      await page.getByTestId("nav-option-home").click();
-    } else {
-      await page.getByTestId("deck-dot-home").click();
-    }
+    await (
+      isWide
+        ? page.getByTestId("nav-option-contact")
+        : page.getByTestId("deck-dot-contact")
+    ).click();
+    await expect(page.getByTestId("horizontal-deck")).toHaveAttribute(
+      "data-active-section",
+      "contact"
+    );
+    await expect(page.getByTestId("contact-google-maps")).toHaveAttribute(
+      "href",
+      /google\.com\/maps.*Srinagar/
+    );
+    await expect(page.getByTestId("contact-phone-link")).toHaveAttribute(
+      "href",
+      "tel:+918121408208"
+    );
+    await expect(page.getByTestId("contact-whatsapp-link")).toHaveAttribute(
+      "href",
+      "https://wa.me/918121408208"
+    );
+    const contactOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    );
+    expect(contactOverflow).toBe(false);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+    await (
+      isWide
+        ? page.getByTestId("nav-option-home")
+        : page.getByTestId("deck-dot-home")
+    ).click();
     await expect(page.getByTestId("horizontal-deck")).toHaveAttribute(
       "data-active-section",
       "home"

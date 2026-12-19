@@ -20,12 +20,20 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
     },
     {
+      name: "laptop",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 720 } },
+    },
+    {
       name: "tablet",
       use: { ...devices["Desktop Chrome"], viewport: { width: 768, height: 1024 } },
     },
     {
       name: "mobile",
       use: { ...devices["Pixel 5"] },
+    },
+    {
+      name: "mobile-small",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 360, height: 800 }, isMobile: true },
     },
   ],
 });

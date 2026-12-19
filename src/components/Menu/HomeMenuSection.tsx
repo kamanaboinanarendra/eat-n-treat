@@ -35,14 +35,14 @@ export function HomeMenuSection({
   }, [categories, filteredProducts]);
 
   return (
-    <section className="bg-transparent py-10 sm:py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <section className="bg-transparent pb-16 pt-6 sm:py-14">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+        <div className="mb-6 flex flex-col justify-between gap-4 sm:mb-8 md:flex-row md:items-end">
           <div>
             <span className="inline-flex items-center rounded-md border border-[#FFD400]/30 bg-[#FFD400]/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-[#FFD400]">
               Official Menu
             </span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
               Eat N Treat <span className="text-[#FFD400]">Menu & Items</span>
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[#BDBDBD]">

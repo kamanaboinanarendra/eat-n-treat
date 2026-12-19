@@ -31,7 +31,7 @@ export function CategorySelector({
         role="tablist"
         aria-label="Food Categories"
         data-horizontal-scroll="true"
-        className="no-scrollbar flex gap-4 overflow-x-auto pb-1 pt-1"
+        className="no-scrollbar flex gap-2.5 overflow-x-auto pb-1 pt-1 sm:gap-4"
       >
         {categories.map((category) => {
           const isSelected = category.slug === selectedSlug;
@@ -43,7 +43,7 @@ export function CategorySelector({
               aria-selected={isSelected}
               data-testid={`category-tab-${category.slug}`}
               onClick={() => onSelectCategory(category.slug)}
-              className="group relative flex w-24 shrink-0 flex-col items-center text-center focus-visible:outline-none sm:w-28"
+              className="group relative flex w-20 shrink-0 flex-col items-center text-center focus-visible:outline-none sm:w-24 lg:w-28"
             >
               <div
                 className={`relative h-12 w-12 overflow-hidden rounded-full border-2 bg-[#111111] transition-all duration-200 sm:h-14 sm:w-14 ${

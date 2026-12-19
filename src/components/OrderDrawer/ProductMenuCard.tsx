@@ -20,11 +20,11 @@ export function ProductMenuCard({ product }: ProductMenuCardProps) {
     <Tilt3DCard intensity={7}>
       <article
         data-testid={`menu-card-${product.slug}`}
-        className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#111111]/95 p-4 shadow-lg transition-colors hover:border-[#FFD400]/50"
+        className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#111111]/95 p-3.5 shadow-lg transition-colors hover:border-[#FFD400]/50 sm:p-4"
       >
         <div>
-          <div className="flex gap-3.5">
-            <div className="relative h-22 w-22 shrink-0 overflow-hidden rounded-full border border-white/15 bg-[#050505]">
+          <div className="flex gap-3 sm:gap-3.5">
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-white/15 bg-[#050505] sm:h-22 sm:w-22">
               <Image
                 src={product.image}
                 alt={product.name}

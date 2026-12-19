@@ -48,8 +48,8 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 h-16 border-b border-[#FFD400]/20 bg-[#050505]/95 backdrop-blur-xl">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-[#FFD400]/20 bg-[#050505]/95 backdrop-blur-xl">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:gap-3 sm:px-6 lg:px-8">
         {/* Left: Brand Logo */}
         <Link
           href="/#home"
@@ -97,8 +97,8 @@ export function Navbar() {
           </Link>
         </nav>
 
-        {/* Right: Zomato, Swiggy, Instagram + Order Now + Eat N Treat Shop Image Logo */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        {/* Right: Zomato, Swiggy, WhatsApp, Instagram + Order Now + Eat N Treat Shop Image Logo */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
           <div className="hidden xl:flex">
             <PartnerOrderLinks />
           </div>
@@ -110,7 +110,7 @@ export function Navbar() {
             type="button"
             onClick={openOrderChoice}
             data-testid="navbar-order-now"
-            className="hidden h-9 items-center justify-center rounded-lg bg-[#FFD400] px-3.5 text-xs font-extrabold text-[#050505] shadow-[0_0_20px_rgba(255,212,0,0.28)] transition-all hover:bg-[#FFC000] hover:shadow-[0_0_26px_rgba(255,212,0,0.45)] active:scale-[0.98] sm:inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="inline-flex h-8 items-center justify-center rounded-lg bg-[#FFD400] px-2.5 text-[11px] font-extrabold text-[#050505] shadow-[0_0_20px_rgba(255,212,0,0.28)] transition-all hover:bg-[#FFC000] hover:shadow-[0_0_26px_rgba(255,212,0,0.45)] active:scale-[0.98] sm:h-9 sm:px-3.5 sm:text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             Order Now
           </button>
@@ -122,7 +122,7 @@ export function Navbar() {
             data-testid="navbar-shop-logo"
             title="Visit Eat N Treat Shop Details"
             aria-label="Eat N Treat Storefront"
-            className="group relative flex h-10 w-10 shrink-0 overflow-hidden rounded-xl border-2 border-[#FFD400]/70 bg-[#111111] shadow-[0_0_18px_rgba(255,212,0,0.28)] transition-transform hover:scale-105 hover:border-[#FFD400]"
+            className="group relative flex h-8 w-8 shrink-0 overflow-hidden rounded-lg border-2 border-[#FFD400]/70 bg-[#111111] shadow-[0_0_18px_rgba(255,212,0,0.28)] transition-transform hover:scale-105 hover:border-[#FFD400] sm:h-10 sm:w-10 sm:rounded-xl"
           >
             <Image
               src="/images/shop/eat-n-treat-shop.webp"
@@ -139,10 +139,53 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#111111] text-white transition-colors hover:border-[#FFD400]/60 lg:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#111111] text-white transition-colors hover:border-[#FFD400]/60 sm:h-9 sm:w-9 lg:hidden"
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? <X className="h-4.5 w-4.5 sm:h-5 sm:w-5" /> : <Menu className="h-4.5 w-4.5 sm:h-5 sm:w-5" />}
           </button>
+        </div>
+      </div>
+
+      {/* Responsive Sub-Bar (<lg): Preserves Laptop Highlighted Pill Navigation & Partner Badges */}
+      <div className="border-t border-white/10 bg-[#080808]/95 px-3 sm:px-6 lg:hidden">
+        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between gap-2">
+          <nav
+            aria-label="Compact Primary Navigation"
+            className="no-scrollbar flex items-center gap-1 overflow-x-auto"
+          >
+            {NAV_LINKS.map((link) => {
+              const isActive =
+                isHomePage && sectionNav?.activeSection === link.id;
+              return (
+                <Link
+                  key={link.id}
+                  href={link.href}
+                  onClick={(e) => handleSectionClick(e, link.id)}
+                  className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider transition-all sm:px-3 sm:text-[11px] ${
+                    isActive
+                      ? "bg-[#FFD400] text-[#050505] shadow-[0_0_12px_rgba(255,212,0,0.4)]"
+                      : "text-white/90 hover:bg-[#FFD400]/20 hover:text-[#FFD400]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+            <Link
+              href="/menu"
+              className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider transition-all sm:px-3 sm:text-[11px] ${
+                pathname === "/menu"
+                  ? "bg-[#FFD400] text-[#050505]"
+                  : "border border-[#FFD400]/40 bg-[#FFD400]/10 text-[#FFD400]"
+              }`}
+            >
+              Full Menu
+            </Link>
+          </nav>
+
+          <div className="flex shrink-0 items-center sm:hidden">
+            <PartnerOrderLinks compact size="xs" />
+          </div>
         </div>
       </div>
 

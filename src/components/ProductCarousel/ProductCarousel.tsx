@@ -48,24 +48,24 @@ export function ProductCarousel({
   return (
     <div className="w-full">
       {/* Reference Image 3 Header: Numbered Yellow Badge + OUR [CATEGORY] + Subtitle */}
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FFD400] font-mono text-xs font-black text-[#050505] shadow-[0_0_16px_rgba(255,212,0,0.45)]">
+      <div className="mb-3 flex items-center justify-between gap-2.5 sm:gap-3">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFD400] font-mono text-xs font-black text-[#050505] shadow-[0_0_16px_rgba(255,212,0,0.45)]">
             {meta.number}
           </span>
-          <div>
-            <h2 className="font-display text-base font-black uppercase tracking-wide text-white sm:text-lg">
+          <div className="min-w-0">
+            <h2 className="truncate font-display text-sm font-black uppercase tracking-wide text-white sm:text-lg">
               {meta.titlePrefix}{" "}
               <span className="text-[#FFD400]">{meta.titleAccent}</span>
             </h2>
-            <p className="text-[11px] font-medium text-[#BDBDBD]">
+            <p className="truncate text-[11px] font-medium text-[#BDBDBD]">
               {meta.subtitle} • {products.length}{" "}
               {products.length === 1 ? "variety" : "varieties"} available
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => scrollByAmount("left")}
@@ -96,21 +96,21 @@ export function ProductCarousel({
           return (
             <div
               key={product.id}
-              className="w-36 shrink-0 snap-start sm:w-40"
+              className="w-34 shrink-0 snap-start sm:w-40"
             >
               <Tilt3DCard intensity={12}>
                 <button
                   type="button"
                   data-testid={`carousel-product-${product.slug}`}
                   onClick={() => onSelectProduct(product)}
-                  className={`group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border p-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD400] ${
+                  className={`group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border p-2.5 text-left transition-all duration-300 sm:p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD400] ${
                     isSelected
                       ? "border-[#FFD400]/80 bg-gradient-to-b from-[#1a1608] to-[#0b0b0b] shadow-[0_14px_34px_rgba(255,212,0,0.18)]"
                       : "border-white/10 bg-gradient-to-b from-[#141414] to-[#0a0a0a] hover:border-[#FFD400]/50"
                   }`}
                 >
                   {/* Floating Circular 3D Food Image */}
-                  <div className="relative mx-auto aspect-square w-24 overflow-hidden rounded-full bg-[#050505] ring-1 ring-white/10 sm:w-28">
+                  <div className="relative mx-auto aspect-square w-20 overflow-hidden rounded-full bg-[#050505] ring-1 ring-white/10 sm:w-28">
                     <Image
                       src={product.image}
                       alt={product.name}

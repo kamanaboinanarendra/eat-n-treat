@@ -62,13 +62,13 @@ export function HeroSection({ categories, products }: HeroSectionProps) {
   }
 
   return (
-    <section className="relative flex min-h-full flex-col justify-between bg-transparent pb-5 pt-4 sm:pb-6 sm:pt-5">
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 sm:px-6 lg:px-8">
+    <section className="relative flex min-h-full flex-col justify-between bg-transparent pb-16 pt-3 sm:pb-12 sm:pt-5 lg:pb-6">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-3.5 sm:px-6 lg:px-8">
         {/* Top Brand Eyebrow */}
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#111111]/85 px-3 py-1 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#111111]/85 px-2.5 py-1 backdrop-blur-sm sm:px-3">
             <span className="h-2 w-2 rounded-full bg-[#FFD400] shadow-[0_0_8px_#FFD400]" />
-            <span className="text-[11px] font-semibold tracking-wide text-[#BDBDBD]">
+            <span className="text-[10px] font-semibold tracking-wide text-[#BDBDBD] sm:text-[11px]">
               EAT N TREAT •{" "}
               <span className="text-[#FFD400]">YOU EAT, WE TREAT.</span>
             </span>
@@ -77,7 +77,7 @@ export function HeroSection({ categories, products }: HeroSectionProps) {
           <button
             type="button"
             onClick={openFullMenu}
-            className="text-xs font-bold uppercase tracking-[0.16em] text-[#FFD400] underline-offset-4 transition-colors hover:text-[#FFC000] hover:underline"
+            className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFD400] underline-offset-4 transition-colors hover:text-[#FFC000] hover:underline sm:text-xs sm:tracking-[0.16em]"
           >
             Browse All {products.length} Dishes →
           </button>
@@ -86,7 +86,7 @@ export function HeroSection({ categories, products }: HeroSectionProps) {
         {/* Main 2-Column Interactive 3D Showcase + Open Category Items List */}
         <div
           id="menu-showcase"
-          className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8"
+          className="grid grid-cols-1 items-center gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-8"
         >
           <div className="lg:col-span-7">
             <FoodShowcaseStage
